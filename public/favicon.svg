@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0b1e30"/>
+      <stop offset="100%" style="stop-color:#07090f"/>
+    </linearGradient>
+    <linearGradient id="chartGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8a84b"/>
+      <stop offset="100%" style="stop-color:#e8c86e"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#c8a84b"/>
+      <stop offset="100%" style="stop-color:#f0d878"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rect -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Subtle grid lines -->
+  <line x1="64" y1="180" x2="448" y2="180" stroke="#c8a84b" stroke-width="1" opacity="0.08"/>
+  <line x1="64" y1="260" x2="448" y2="260" stroke="#c8a84b" stroke-width="1" opacity="0.08"/>
+  <line x1="64" y1="340" x2="448" y2="340" stroke="#c8a84b" stroke-width="1" opacity="0.08"/>
+
+  <!-- Chart area fill (below the line) -->
+  <path d="M 72 370 L 148 310 L 224 290 L 300 240 L 376 185 L 440 130 L 440 380 Z"
+        fill="#c8a84b" opacity="0.07"/>
+
+  <!-- Main chart line -->
+  <polyline
+    points="72,370 148,310 224,290 300,240 376,185 440,130"
+    fill="none"
+    stroke="url(#chartGrad)"
+    stroke-width="18"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#glow)"
+  />
+
+  <!-- Data point dots -->
+  <circle cx="72"  cy="370" r="10" fill="#c8a84b" opacity="0.6"/>
+  <circle cx="148" cy="310" r="10" fill="#c8a84b" opacity="0.6"/>
+  <circle cx="224" cy="290" r="10" fill="#c8a84b" opacity="0.6"/>
+  <circle cx="300" cy="240" r="10" fill="#c8a84b" opacity="0.6"/>
+  <circle cx="376" cy="185" r="10" fill="#c8a84b" opacity="0.8"/>
+
+  <!-- Arrow head at the peak -->
+  <circle cx="440" cy="130" r="22" fill="#c8a84b" filter="url(#glow)"/>
+  <circle cx="440" cy="130" r="14" fill="#07090f"/>
+  <circle cx="440" cy="130" r="7"  fill="#e8c86e"/>
+
+  <!-- Baseline -->
+  <line x1="56" y1="388" x2="456" y2="388" stroke="#c8a84b" stroke-width="3" opacity="0.25" stroke-linecap="round"/>
+</svg>
